@@ -1,0 +1,49 @@
+#!/bin/bash
+# Launch Ghostty with a 2x2 split arrangement, maximized window
+
+osascript <<'EOF'
+tell application "Ghostty"
+    activate
+end tell
+
+delay 0.5
+
+tell application "System Events"
+    tell process "Ghostty"
+        # Open new window (Cmd+N)
+        keystroke "n" using command down
+        delay 0.5
+
+        # Maximize window via Window menu > Zoom
+        click menu item "Zoom" of menu "Window" of menu bar 1
+        delay 0.4
+
+        # Split right (Cmd+D) - creates left | right, focus on right
+        keystroke "d" using command down
+        delay 0.5
+
+        # Go to left pane using Cmd+Option+Left
+        key code 123 using {command down, option down}
+        delay 0.3
+
+        # Split down on left pane (Cmd+Shift+D)
+        keystroke "d" using {command down, shift down}
+        delay 0.5
+
+        # Go to right pane using Cmd+Option+Right
+        key code 124 using {command down, option down}
+        delay 0.3
+
+        # Split down on right pane (Cmd+Shift+D)
+        keystroke "d" using {command down, shift down}
+        delay 0.3
+
+        # Go to top-left pane
+        key code 123 using {command down, option down}
+        delay 0.1
+        key code 126 using {command down, option down}
+    end tell
+end tell
+EOF
+
+echo "Ghostty 2x2 layout created"
